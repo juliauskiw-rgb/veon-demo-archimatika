@@ -1,0 +1,38 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+const pages = ["Проєкти", "Компетенції", "BIM-технології", "Наш підхід", "Кейси", "Про нас", "Публікації", "Вакансії", "Контакти"];
+---
+<footer class="site-footer" data-rec="R-UX-09">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" aria-label="archimatika, на початок сторінки"><Logo class="logo logo--footer" /></a>
+      <p>Генпроєктувальник з 2005 року. Київ і Осло.</p>
+      <p class="lang lang--footer"><FutureLink note="Розділ у розробці">EN</FutureLink><span aria-hidden="true">/</span><span aria-current="true">UA</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Київ</h2>
+      <address>
+        <p>01054, вул. Кониського, 38, Київ, Україна</p>
+        <p><a href="tel:+380442287728">+380 44 228 77 28</a></p>
+        <p><a href="mailto:info@archimatika.com">info@archimatika.com</a></p>
+        <p><a href="mailto:pr@archimatika.com.ua">pr@archimatika.com.ua</a> для преси</p>
+      </address>
+    </div>
+    <div>
+      <h2 class="footer-h">Осло</h2>
+      <address>
+        <p>Kranveien 27, 0684, Oslo, Norway</p>
+        <p><a href="tel:+4791111909">+47 911 11 909</a></p>
+        <p><a href="mailto:kristian.odegaard@archimatika.no">kristian.odegaard@archimatika.no</a></p>
+      </address>
+    </div>
+    <div>
+      <h2 class="footer-h">Розділи</h2>
+      <ul class="footer-list">
+        {pages.map((p) => <li><FutureLink note="Розділ у розробці">{p}</FutureLink></li>)}
+        <li><FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</footer>

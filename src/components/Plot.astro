@@ -1,0 +1,17 @@
+---
+// Ділянка генплану: фото + жовта плашка (назва, тип і місто, площа якщо відома).
+import FutureLink from "./FutureLink.astro";
+import Pic from "./Pic.astro";
+interface Props { class: string; name: string; meta: string; area?: string; img: string; widths: number[]; w: number; h: number; alt: string; sizes: string; delay: number; }
+const { class: cls, name, meta, area, img, widths, w, h, alt, sizes, delay } = Astro.props;
+---
+<div class:list={["plot", cls]} data-reveal style={`--reveal-delay:${delay}ms`}>
+  <FutureLink note="Розділ у розробці" class="plot__link">
+    <span class="plot__media"><Pic name={img} widths={widths} w={w} h={h} alt={alt} sizes={sizes} /></span>
+    <span class="plot__tag">
+      <span class="plot__name">{name}</span>
+      <span class="plot__meta">{meta}</span>
+      {area && <span class="plot__area">{area}</span>}
+    </span>
+  </FutureLink>
+</div>

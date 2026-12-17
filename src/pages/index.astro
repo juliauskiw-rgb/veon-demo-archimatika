@@ -1,0 +1,226 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Pic from "../components/Pic.astro";
+import Plot from "../components/Plot.astro";
+import "../styles/home.css";
+
+const title = "Архіматика — генпроєктувальник ЖК і мікст-юз, Київ і Осло";
+const description = "Архітектура, інженерія, BIM і авторський нагляд для девелоперів з 2005 року. 9,4 млн м² спроєктовано, 76 нагород. Офіси в Києві та Осло.";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Архіматика",
+  alternateName: "archimatika",
+  foundingDate: "2005",
+  founder: [{ "@type": "Person", name: "Дмитро Васильєв" }, { "@type": "Person", name: "Олександр Попов" }],
+  email: "info@archimatika.com",
+  location: [
+    { "@type": "Place", name: "Київ", telephone: "+380442287728", email: "info@archimatika.com",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Кониського, 38", postalCode: "01054", addressLocality: "Київ", addressCountry: "UA" } },
+    { "@type": "Place", name: "Осло", telephone: "+4791111909", email: "kristian.odegaard@archimatika.no",
+      address: { "@type": "PostalAddress", streetAddress: "Kranveien 27", postalCode: "0684", addressLocality: "Oslo", addressCountry: "NO" } },
+  ],
+};
+
+const steps = [
+  { n: "01", h: "Архітектурне проєктування", p: "Від аналізу ділянки до інтер'єрів." },
+  { n: "02", h: "Інженерне та конструктивне проєктування", p: "На всіх стадіях, у ролі генпроєктувальника." },
+  { n: "03", h: "BIM-моделювання", p: "Модель проєкту і впровадження BIM." },
+  { n: "04", h: "Авторський нагляд", p: "До введення в експлуатацію." },
+];
+const awards = [
+  { y: "2020–2021", a: "Grand Prix REM Awards", o: "" },
+  { y: "2019", a: "Переможець World Architecture Festival, Use of Colour", o: "Комфорт Таун" },
+  { y: "2019", a: "Номінант Mies van der Rohe Award", o: "" },
+  { y: "2019", a: "Baumit «Фасад року»", o: "" },
+  { y: "2018", a: "«Архітектор року» iBuild", o: "Дмитро Васильєв" },
+];
+const standards = ["UK BIM Protocol", "PAS 1192", "BIM Level 2"];
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin data-rec="R-SPD-09" />
+    <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#E6E8E4" />
+    <script type="application/ld+json" is:inline data-rec="R-SEO-05" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <Section id="top" class="hero" rec="R-UX-01,R-SEO-02,R-SEO-03,R-SPD-01,R-SPD-04">
+    <div class="hero__text">
+      <h1>Генпроєктувальник великих житлових і мікст-юз комплексів</h1>
+      <p class="hero__lead">Архітектура, інженерія і конструктив, BIM та авторський нагляд: від аналізу ділянки до введення в експлуатацію.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#contact">Обговорити проєкт</a>
+        <a class="textlink" href="#projects">Дивитися проєкти</a>
+      </div>
+    </div>
+    <figure class="hero__photo">
+      <Pic class="hero__img" name="hero" widths={[640, 1159]} w={1159} h={651} eager sizes="(min-width: 900px) 42vw, 100vw"
+        alt="Комфорт Таун, Київ: аерофото кварталу з різнокольоровими фасадами" />
+      <figcaption class="plaque">
+        <span class="plaque__area">700 370 м²</span>
+        <span class="plaque__name">Комфорт Таун, Київ</span>
+      </figcaption>
+    </figure>
+    <ul class="proof">
+      <li><strong>2005</strong><span>рік заснування</span></li>
+      <li><strong>9,4 млн м²</strong><span>спроєктовано</span></li>
+      <li><strong>76</strong><span>нагород</span></li>
+      <li><strong>Київ і Осло</strong><span>два офіси</span></li>
+    </ul>
+  </Section>
+
+  <Section id="projects" class="block projects" rec="R-UX-05,R-SPD-02" label="Проєкти">
+    <div class="container">
+      <div class="block__head">
+        <h2>Проєкти за масштабом</h2>
+        <p>Розмір ділянки на плані відображає площу об'єкта. Де площа не зазначена, ділянка менша.</p>
+      </div>
+      <div class="plan">
+        <Plot class="plot--xl" name="Республіка" meta="Житловий комплекс, Київ" area="1 178 800 м²" img="respublika" widths={[640,1000,1600]} w={2400} h={1360}
+          alt="ЖК Республіка: двір із зеленим покриттям і сучасними фасадами" sizes="(min-width: 900px) 58vw, 100vw" delay={0} />
+        <Plot class="plot--l" name="Комфорт Таун" meta="Житловий комплекс, Київ" area="700 370 м²" img="komfort" widths={[480,800,1200]} w={2034} h={1360}
+          alt="Комфорт Таун: фасад із кольоровими панелями" sizes="(min-width: 900px) 30vw, 100vw" delay={60} />
+        <Plot class="plot--l" name="Файна Таун" meta="Житловий комплекс, Київ" area="612 187 м²" img="fayna" widths={[480,800,1200]} w={1920} h={1080}
+          alt="Файна Таун: вулиця між житловими будинками" sizes="(min-width: 900px) 30vw, 100vw" delay={120} />
+        <Plot class="plot--s" name="UNIT.Home" meta="Київ" img="unit" widths={[400,700,1000]} w={1366} h={2048}
+          alt="UNIT.Home: фасад між корпусами" sizes="(min-width: 900px) 30vw, 100vw" delay={180} />
+        <Plot class="plot--s" name="Паркове місто" meta="Park City" img="park" widths={[480,800,1181]} w={1181} h={664}
+          alt="Паркове місто: аерофото комплексу серед зелені" sizes="(min-width: 900px) 30vw, 100vw" delay={240} />
+        <Plot class="plot--s" name="Escape City" meta="Буковель" img="escape" widths={[480,800,1200]} w={1920} h={1080}
+          alt="Escape City, Буковель: будівля із зеленим фасадом на тлі гір" sizes="(min-width: 900px) 30vw, 100vw" delay={300} />
+      </div>
+      <p class="more"><FutureLink note="Розділ у розробці" class="textlink">Усі 59 проєктів</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="services" class="block services" rec="R-UX-05" label="Повний цикл">
+    <div class="container">
+      <div class="block__head">
+        <h2>Повний цикл: від ділянки до введення в експлуатацію</h2>
+        <p>Один генпроєктувальник на всіх етапах: архітектура, інженерія, BIM і нагляд.</p>
+      </div>
+      <ol class="timeline" data-line>
+        {steps.map((s, i) => (
+          <li style={`--i:${i}`}>
+            <span class="timeline__n">{s.n}</span>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="more"><FutureLink note="Розділ у розробці" class="textlink">Усі компетенції</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="bim" class="block bim" rec="R-UX-03" label="BIM">
+    <div class="container bim__grid">
+      <div class="bim__text">
+        <h2>BIM</h2>
+        <p class="bim__lead">BIM-модель кожного проєкту та консалтинг для інших проєктних компаній.</p>
+        <ul class="bim__list">
+          <li>BIM-моделювання</li>
+          <li>Впровадження BIM</li>
+          <li>BIM-консалтинг для проєктних компаній</li>
+        </ul>
+        <div class="bim__actions">
+          <a class="btn" href="mailto:info@archimatika.com?subject=BIM-консалтинг">Обговорити BIM</a>
+          <FutureLink note="Розділ у розробці" class="textlink">Детальніше про BIM</FutureLink>
+        </div>
+      </div>
+      <div class="bim__spec">
+        <Pic class="bim__img" name="bim" widths={[480,800,1080]} w={1080} h={606} sizes="(min-width: 900px) 55vw, 100vw"
+          alt="Скляний фасад офісної будівлі у вечірньому світлі" />
+        <h3 class="bim__spec-h">Працюємо за стандартами</h3>
+        <ul class="spec">
+          {standards.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="approach" class="approach" label="Підхід">
+    <div class="container approach__grid">
+      <div class="approach__text">
+        <h2>За допомогою архітектури ми перетворюємо інвестиції на прибуток</h2>
+        <p class="formula"><span class="formula__f">(H + B + U) × A</span> людина, бізнес, місто — помножені на Архіматику</p>
+        <p class="approach__pro"><FutureLink note="Розділ у розробці" class="textlink textlink--dark">Наш підхід: PRO</FutureLink></p>
+      </div>
+      <figure class="case">
+        <Pic class="case__img" name="case" widths={[640,1159]} w={1159} h={651} sizes="(min-width: 900px) 40vw, 100vw"
+          alt="Аерофото мікрорайону з різнокольоровими будинками" />
+        <figcaption>
+          <h3>Як промзона перетворилася на барвистий мікрорайон</h3>
+          <FutureLink note="Розділ у розробці" class="textlink textlink--dark">Читати кейс</FutureLink>
+        </figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="about" class="block about" rec="R-UX-06" label="Про нас">
+    <div class="container">
+      <div class="block__head">
+        <h2>Архіматика у цифрах</h2>
+        <p>Компанію заснували архітектори Дмитро Васильєв і Олександр Попов у 2005 році.</p>
+      </div>
+      <ul class="stats">
+        <li><strong>2005</strong><span>рік заснування</span></li>
+        <li><strong>270</strong><span>фахівців у команді</span></li>
+        <li><strong>9,4 млн м²</strong><span>спроєктовано, понад</span></li>
+        <li><strong>3,5 млн м²</strong><span>у проєктуванні, понад</span></li>
+      </ul>
+      <div class="awards">
+        <h3>76 нагород, серед них</h3>
+        <ul>
+          {awards.map((a) => (
+            <li><span class="awards__y">{a.y}</span><span class="awards__a">{a.a}</span><span class="awards__o">{a.o}</span></li>
+          ))}
+        </ul>
+      </div>
+      <p class="more"><FutureLink note="Розділ у розробці" class="textlink">Про компанію</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="contact" class="contact" rec="R-UX-03,R-UX-09" label="Контакти">
+    <div class="container">
+      <h2>Обговорити проєкт</h2>
+      <div class="offices">
+        <div class="office">
+          <h3>Київ</h3>
+          <address>
+            <p>01054, вул. Кониського, 38, Київ, Україна</p>
+            <p><a class="big" href="tel:+380442287728">+380 44 228 77 28</a></p>
+            <p><a class="big big--mail" href="mailto:info@archimatika.com">info@archimatika.com</a></p>
+            <p class="office__note">для співпраці</p>
+          </address>
+        </div>
+        <div class="office">
+          <h3>Осло</h3>
+          <address>
+            <p>Kranveien 27, 0684, Oslo, Norway</p>
+            <p><a class="big" href="tel:+4791111909">+47 911 11 909</a></p>
+            <p><a class="big big--mail" href="mailto:kristian.odegaard@archimatika.no">kristian.odegaard@archimatika.no</a></p>
+          </address>
+        </div>
+      </div>
+      <p class="contact__pr">Для преси: <a href="mailto:pr@archimatika.com.ua">pr@archimatika.com.ua</a></p>
+      <p class="contact__geo">Проєкти в Україні (Київ, Львів, Одеса, Рівне, Буковель, Гостомель, Херсонщина), а також в ОАЕ (Дубай), Казахстані (Астана), США (Нью-Йорк), Норвегії (Осло), Італії (Венеція), Грузії (Тбілісі).</p>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+
+  <div class="cookie" role="region" aria-label="Повідомлення про cookie" hidden data-rec="R-UX-08">
+    <p>Сайт використовує cookie для статистики.</p>
+    <button type="button" class="cookie__btn">Зрозуміло</button>
+  </div>
+  <script>
+    import "../scripts/ui.ts";
+  </script>
+</Base>

@@ -1,0 +1,43 @@
+/* Hallmark · shape: sticky-header + asymmetric 7/5 hero + proportional plan · genre: modern-minimal · theme: custom · job: hire · idea: "Генплан у квадратних метрах: проєкти займають місце пропорційно площі, єдиний жовтий колір фасаду Комфорт Тауна показує, де дивитися і діяти" · vibe: "бетон, графіт, фасадний жовтий, масштаб"
+ * paper: #E6E8E4 · accent: #F2C230 · display: Geologica · body: Onest · hero: H1 і 4 числа ліворуч, аерофото Комфорт Тауна до краю праворуч з жовтою плашкою площі · nav: sticky 72/64 px, 5 якорів + кнопка · footer: графіт, 4 колонки, контакти обох офісів · imagery: client photos · signature: генплан проєктів пропорційних площі і жовта ділянка площі від першого екрана до контактів
+ * axes: cool-concrete/geometric-grotesk/facade-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, ефекти лише transform/opacity/clip-path за концепцією, без декоративних надмірностей */
+/* Client design tokens: з design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-bg: #E6E8E4;
+  --color-surface: #FAFAF7;
+  --color-text: #121417;
+  --color-muted: #5A5E63;
+  --color-accent: #F2C230;
+  --color-accent-ink: #121417;
+  --color-dark: #121417;
+  --color-on-dark: #FAFAF7;
+  --color-on-dark-muted: #A9ADB1;
+  --color-line: #C9CCC7;
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+
+  --fs-0: 1.0625rem;  /* 17 */
+  --fs-1: 1.3125rem;  /* 21 */
+  --fs-2: 1.6875rem;  /* 27 */
+  --fs-3: 2.0625rem;  /* 33 */
+  --fs-4: 3.25rem;    /* 52 */
+
+  --radius: 0;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 40px; --s-5: 64px; --s-6: 104px; --s-7: 160px;
+  --space: clamp(1.25rem, 4vw - 0.2rem, 3.5rem);
+  --pad: var(--space);
+  --container: 1320px;
+  --gap: 24px;
+  --block: 96px;
+  --header-h: 64px;
+}
+@media (min-width: 900px) {
+  :root { --block: 160px; --header-h: 72px; }
+}
+@media (min-width: 640px) { :root { --gap: 24px; } }
+@media (max-width: 639px) { :root { --gap: 16px; } }
