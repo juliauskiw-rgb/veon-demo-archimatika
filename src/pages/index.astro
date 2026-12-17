@@ -1,4 +1,6 @@
 ---
+import geoFont from "../fonts/geologica-cyrillic-wght-normal.woff2?url";
+import onestFont from "../fonts/onest-cyrillic-wght-normal.woff2?url";
 import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import FutureLink from "../components/FutureLink.astro";
@@ -44,8 +46,8 @@ const standards = ["UK BIM Protocol", "PAS 1192", "BIM Level 2"];
 ---
 <Base lang="uk" title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin data-rec="R-SPD-09" />
-    <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geoFont} as="font" type="font/woff2" crossorigin data-rec="R-SPD-09" />
+    <link rel="preload" href={onestFont} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#E6E8E4" />
     <script type="application/ld+json" is:inline data-rec="R-SEO-05" set:html={JSON.stringify(ld)} />
   </Fragment>
